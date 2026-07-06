@@ -166,3 +166,14 @@ system_ss.add(when: 'CONFIG_SBSA_REF', if_true: files('sbsa_ec.c'))
 
 # HPPA devices
 system_ss.add(when: 'CONFIG_LASI', if_true: files('lasi.c'))
+
+
+# BEGIN us4oem-emu (managed by apply.sh)
+us4oem_dep = declare_dependency(
+    include_directories: include_directories('/home/pjarosik/src/us4oem-emu/us4oem/include'),
+    dependencies: cc.find_library('us4oem', dirs: ['/home/pjarosik/src/us4oem-emu/us4oem/build']),
+    link_args: ['-Wl,-rpath,/home/pjarosik/src/us4oem-emu/us4oem/build'],
+)
+system_ss.add(when: 'CONFIG_US4US_US4OEM',
+              if_true: [files('us4us_us4oem.c'), us4oem_dep])
+# END us4oem-emu

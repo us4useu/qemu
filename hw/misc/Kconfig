@@ -263,3 +263,11 @@ config XLNX_VERSAL_TRNG
     bool
 
 source macio/Kconfig
+
+
+# BEGIN us4oem-emu (managed by apply.sh)
+config US4US_US4OEM
+    bool
+    default y if TEST_DEVICES
+    depends on PCI && MSI_NONBROKEN
+# END us4oem-emu
